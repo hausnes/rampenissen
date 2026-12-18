@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rampenissens julehefte – 200 idéer</title>
+<meta name="description" content="200 idéer til rampenissen: forsøk, rampestreker og nissehilsener for barn, ungdom og voksne. Søk og filtrer.">
+<meta name="theme-color" content="#1f4a3c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <img class="cover" src="img/forside.jpg" alt="Forsiden av Rampenissens julehefte: to strikkede nisser">
+    <div>
+      <p class="kicker">Forsøk · Rampestreker · Utklipp</p>
+      <h1>Rampenissens julehefte</h1>
+      <p class="lead">200 idéer for barn, ungdom og voksne – pluss nissehilsener og utklipp. Søk, filtrer og merk favorittene.</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="ideer" aria-selected="true">Idéer</button>
+    <button role="tab" data-tab="hilsener" aria-selected="false">Nissehilsener</button>
+    <button role="tab" data-tab="utskrift" aria-selected="false">Utklipp</button>
+  </nav>
+</header>
+
+<main>
+  <!-- IDÉER -->
+  <section id="tab-ideer" class="tab">
+    <div class="filters">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Søk i tittel, utstyr, nisselapp … f.eks. «banan» eller «tape»" autocomplete="off">
+      </div>
+
+      <div class="row">
+        <span class="label">Type</span>
+        <div class="chips" id="cats"></div>
+      </div>
+
+      <div class="row">
+        <span class="label">Riggetid</span>
+        <div class="chips" id="times"></div>
+        <label class="check"><input type="checkbox" id="nowait"> Uten ventetid</label>
+      </div>
+
+      <div class="row">
+        <span class="label">Vis</span>
+        <div class="chips" id="views"></div>
+        <select id="sort" aria-label="Sortering">
+          <option value="n">Sorter: nummer</option>
+          <option value="tid">Sorter: korteste tid</option>
+          <option value="tilfeldig">Sorter: tilfeldig</option>
+        </select>
+      </div>
+
+      <div class="row actions">
+        <span id="count" aria-live="polite"></span>
+        <span class="spacer"></span>
+        <button class="btn ghost" id="reset">Nullstill</button>
+        <button class="btn" id="random">🎲 Trekk en idé</button>
+      </div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>Ingen idéer passer filteret. Prøv å fjerne noe.</p>
+  </section>
+
+  <!-- HILSENER -->
+  <section id="tab-hilsener" class="tab" hidden>
+    <p class="intro">Små lapper rampenissene kan legge igjen. Trykk på en lapp for å kopiere teksten, eller skriv ut arket fra heftet.</p>
+    <div id="hilsener"></div>
+  </section>
+
+  <!-- UTSKRIFT -->
+  <section id="tab-utskrift" class="tab" hidden>
+    <p class="intro">Utklippsarkene ligger i det originale heftet. Lenkene åpner PDF-en på riktig side – skriv ut i faktisk størrelse.</p>
+    <div id="utskrift" class="printlist"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  Favoritter og «brukt»-markeringer lagres bare i denne nettleseren.
+  · <a href="Rampenissens-julehefte-med-flere-rekvisitter.pdf">Hele heftet som PDF</a>
+</footer>
+
+<!-- Detaljvisning -->
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="d-wrap">
+    <button class="close" aria-label="Lukk">×</button>
+    <div class="d-media"><img id="d-img" alt=""></div>
+    <div class="d-body">
+      <div class="d-meta"><span id="d-cat" class="badge"></span><span id="d-tid"></span><span id="d-n"></span></div>
+      <h2 id="d-title"></h2>
+      <h3>Dette gjør rampenissen</h3><p id="d-desc"></p>
+      <h3>Du trenger</h3><ul id="d-need"></ul>
+      <h3 id="d-steps-h"></h3><p id="d-steps"></p>
+      <div id="d-lapp" class="lapp"></div>
+      <div class="d-actions">
+        <button class="btn ghost" id="d-fav"></button>
+        <button class="btn ghost" id="d-used"></button>
+        <span class="spacer"></span>
+        <span id="d-print"></span>
+      </div>
+      <div class="d-nav">
+        <button class="btn ghost" id="d-prev">‹ Forrige</button>
+        <button class="btn ghost" id="d-rand">🎲 Ny tilfeldig</button>
+        <button class="btn ghost" id="d-next">Neste ›</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
